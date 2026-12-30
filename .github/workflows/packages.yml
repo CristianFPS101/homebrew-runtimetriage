@@ -1,0 +1,64 @@
+name: Package checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check formula and install from the pinned source
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          tap=cristianfps101/runtimetriage
+          formula="$tap/runtimetriage"
+          brew --version
+          brew tap "$tap" "$GITHUB_WORKSPACE"
+          brew trust --formula "$formula"
+          cmp Formula/runtimetriage.rb "$(brew --repo "$tap")/Formula/runtimetriage.rb"
+          brew style "$formula"
+          brew audit --strict "$formula"
+          brew install --build-from-source "$formula"
+          brew test "$formula"
+          runtimetriage version
+          brew uninstall "$formula"
+          if command -v runtimetriage; then
+            echo "The CLI is still on PATH after uninstall" >&2
+            exit 1
+          fi
+          brew untap "$tap"
+
+  scoop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install, scan and uninstall in a clean Scoop directory
+        shell: pwsh
+        run: ./.github/test-scoop.ps1

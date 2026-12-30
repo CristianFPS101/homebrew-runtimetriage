@@ -1,0 +1,17 @@
+{
+    "version": "0.1.0-beta.2",
+    "description": "Compare Python and Node.js requirements with local tools and GitHub Actions.",
+    "homepage": "https://github.com/CristianFPS101/RuntimeTriage",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/CristianFPS101/RuntimeTriage/releases/download/v0.1.0-beta.2/runtimetriage_0.1.0-beta.2_windows_amd64.exe#/runtimetriage.exe",
+            "hash": "30eb6f6e55fa49ce259984ff8e4573341b5f343ff03dd90a41e84f6344070508"
+        },
+        "arm64": {
+            "url": "https://github.com/CristianFPS101/RuntimeTriage/releases/download/v0.1.0-beta.2/runtimetriage_0.1.0-beta.2_windows_arm64.exe#/runtimetriage.exe",
+            "hash": "36c31d43cc94923ab30386b58937de44c11c7292b1bc5b1f9f97a01ad6f3ac80"
+        }
+    },
+    "bin": "runtimetriage.exe"
+}
