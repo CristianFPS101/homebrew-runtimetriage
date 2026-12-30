@@ -42,6 +42,7 @@ jobs:
           brew test "$formula"
           runtimetriage version
           brew uninstall "$formula"
+          hash -r
           if command -v runtimetriage; then
             echo "The CLI is still on PATH after uninstall" >&2
             exit 1

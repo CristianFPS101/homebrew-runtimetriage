@@ -2,7 +2,6 @@ class Runtimetriage < Formula
   desc "Compare Python and Node.js requirements with local tools and GitHub Actions"
   homepage "https://github.com/CristianFPS101/RuntimeTriage"
   url "https://github.com/CristianFPS101/RuntimeTriage/archive/refs/tags/v0.1.0-beta.2.tar.gz"
-  version "0.1.0-beta.2"
   sha256 "13f1758c603ccba7807184dc40ba352c8ed592ac842f97e7864fd253458c63b9"
   license "MIT"
 
